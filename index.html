@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Photobooth</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Pacifico&display=swap" rel="stylesheet" />
+</head>
+
+<body>
+  <div class="main-layout">
+    <div class ="header-section">
+    <h1>photobooth</h1>
+
+    <div id="sticker-panel" style="display:none;">
+      <button id="Close">Close</button>
+      <div class="sticker-panel">
+        <img class="sticker-options" src="sticker/bow.png" width="60">
+        <img class="sticker-options" src="sticker/cat.png" width="60">
+        <img class="sticker-options" src="sticker/cinnamon.png" width="60">
+        <img class="sticker-options" src="sticker/dog.png" width="60">
+        <img class="sticker-options" src="sticker/dogflower.png" width="60">
+        <img class="sticker-options" src="sticker/flower.png" width="60">
+        <img class="sticker-options" src="sticker/monkey.png" width="60">
+        <img class="sticker-options" src="sticker/redribbon.png" width="60">
+        <img class="sticker-options" src="sticker/strawberry.png" width="60">
+        <img class="sticker-options" src="sticker/greenribbon.png" width="60">
+        <img class="sticker-options" src="sticker/mouse.png" width="60">
+        <img class="sticker-options" src="sticker/tulip.png" width="60">
+      </div>
+    </div>
+  </div>  
+
+  <div class="video-container">
+    <video autoplay id="video"></video>
+    <div class="controls">
+      <input type="number" min="0" placeholder="Timer" id="timer"/>
+      <button id="capture-btn">Capture</button>
+    </div>
+  </div>  
+</div>  
+
+<div id="strip-preview">
+    <canvas class="frame" id="frame1" width="320" height="240"></canvas>
+    <canvas class="frame" id="frame2" width="320" height="240"></canvas>
+    <canvas class="frame" id="frame3" width="320" height="240"></canvas>
+    <canvas class="frame" id="frame4" width="320" height="240"></canvas>
+</div>
+  
+<div id="photos"></div>
+<div id="countdown-overlay"></div>
+
+<div id="editor-layout" style="display:none;">
+    <div id="editor-left">
+        <canvas id="editor-canvas"></canvas>
+    </div>
+
+    <div id ="editor-right">
+        <h3>Choose Frame Color</h3>
+        <div id="color-buttons">
+            <button class="color-btn" data-color="#FFFFFF">White</button>
+            <button class="color-btn" data-color="#F4C2C2">Baby Pink</button>
+            <button class="color-btn" data-color="#B0E0E6">Powder Blue</button>
+            <button class="color-btn" data-color="#B0DB9C">Pastel Green</button>
+            <button class="color-btn" data-color="#FDFD96">Pastel Yellow</button>
+            <button class="color-btn" data-color="#FF6961">Pastel Red</button>
+            <button class="color-btn" data-color="#C3B1E1">Pastel Purple</button>
+            <button class="color-btn" data-color="#BF9264">Pastel Brown</button>
+        </div>  
+
+    <p>Custom:</p>
+    <input type="color" id="frame-color" value="#000000">
+
+    <div id ="editor-buttons">
+        <button id="add-text">Add Text</button>
+        <button id="add-sticker">Add Sticker</button>
+        <button id="save-photo">Save Photo</button>
+        <button id="retake">Take Again</button>
+        </div>
+    </div>
+</div>
+
+  
+ <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.2.4/fabric.min.js"></script>
+  <script src="edit.js"></script>
+</body>
+</html>
